@@ -9,9 +9,8 @@
     "rootDirs": ["src", "spec"],
     "outDir": "dist",
     "noEmitOnError": true,
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["./src/*"]
     },
     "lib": ["esnext"],
     "moduleResolution": "bundler",
