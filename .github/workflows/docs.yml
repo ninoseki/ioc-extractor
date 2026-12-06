@@ -4,10 +4,6 @@ on:
   release:
     types: ['created']
   workflow_dispatch:
-    inputs:
-      version:
-        required: false
-        type: string
 
 jobs:
   deploy:
@@ -16,20 +12,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0
-      - name: Check out the target tag
-        env:
-          VERSION: ${{ github.event.release.tag_name || inputs.version }}
-        run: |
-          if [ -z "${VERSION}" ]; then
-            VERSION="$(git tag --sort=-v:refname | head -n 1)"
-          fi
-          if ! git rev-parse --verify --quiet "refs/tags/${VERSION}^{commit}" > /dev/null; then
-            echo "::error::Tag not found: ${VERSION}"
-            exit 1
-          fi
-          echo "Building docs from ${VERSION}"
-          git checkout --detach "refs/tags/${VERSION}"
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
