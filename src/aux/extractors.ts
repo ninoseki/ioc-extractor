@@ -201,8 +201,7 @@ export function extractDomains(
     return []
   }
   const regexp = domainRegex(options)
-  const values = matchesWithRegExp(s, regexp)
-  return options.sort ? sortByValue(values) : values
+  return matchesWithRegExp(s, regexp, options)
 }
 
 /**
@@ -235,8 +234,7 @@ export function extractEmails(
     return []
   }
   const regexp = emailRegex(options)
-  const values = matchesWithRegExp(s, regexp)
-  return options.sort ? sortByValue(values) : values
+  return matchesWithRegExp(s, regexp, options)
 }
 
 /**
