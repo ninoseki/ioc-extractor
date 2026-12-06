@@ -201,8 +201,7 @@ export function extractDomains(
     return []
   }
   const regexp = domainRegex(options)
-  const values = matchesWithRegExp(s, regexp)
-  return options.sort ? sortByValue(values) : values
+  return matchesWithRegExp(s, regexp, options)
 }
 
 /**
@@ -235,8 +234,7 @@ export function extractEmails(
     return []
   }
   const regexp = emailRegex(options)
-  const values = matchesWithRegExp(s, regexp)
-  return options.sort ? sortByValue(values) : values
+  return matchesWithRegExp(s, regexp, options)
 }
 
 /**
@@ -289,6 +287,9 @@ export function extractIPv4(s: string): string | null {
  * @returns {string[]} An array of IPv6s
  */
 export function extractIPv6s(s: string, options: SortOptions = { sort: true }): string[] {
+  if (!s.includes(':')) {
+    return []
+  }
   return matchesWithRegExp(s, ipRegex.v6(), options)
 }
 
@@ -299,6 +300,9 @@ export function extractIPv6s(s: string, options: SortOptions = { sort: true }): 
  * @returns {string | null} IPv6
  */
 export function extractIPv6(s: string): string | null {
+  if (!s.includes(':')) {
+    return null
+  }
   return getFirstMatchedValue(s, ipRegex.v6())
 }
 

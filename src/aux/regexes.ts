@@ -1,5 +1,3 @@
-import { tlds } from './tlds'
-
 const alphabets = 'a-z'
 const numbers = '0-9'
 export const labelLetters = `${alphabets}${numbers}`
@@ -10,7 +8,6 @@ export const nonDigitTwoOrMoreLabelWithHyphen = `[${alphabets}-]{2,63}`
 export const idnPrefix = 'xn--'
 
 export const nonStrictTld = nonDigitTwoOrMoreLabelWithHyphen
-export const strictTld = tlds.join('|')
 
 export const asnRegex = /\b(AS|ASN)\d+\b/gi
 export const btcRegex = /\b[13][a-km-zA-HJ-NP-Z1-9]{26,33}\b/g

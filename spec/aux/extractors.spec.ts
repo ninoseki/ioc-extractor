@@ -3,7 +3,9 @@ import {
   extractBTC,
   extractCVE,
   extractDomain,
+  extractDomains,
   extractEmail,
+  extractEmails,
   extractETH,
   extractGAPubID,
   extractGATrackID,
@@ -113,6 +115,14 @@ describe('extractDomain', () => {
   })
 })
 
+describe('extractDomains', () => {
+  it('respects the sort option', () => {
+    const value = 'b.example.com a.example.com'
+    expect(extractDomains(value, { sort: true })).toEqual(['a.example.com', 'b.example.com'])
+    expect(extractDomains(value, { sort: false })).toEqual(['b.example.com', 'a.example.com'])
+  })
+})
+
 describe('extractIPv4', () => {
   const value = '1.1.1.1'
   it('extract a value', () => {
@@ -144,6 +154,14 @@ describe('extractEmail', () => {
     expect(extractEmail(value)).toBe(value)
     expect(extractEmail(value.replace('.', '[.]'))).toBe(null)
     expect(extractEmail('')).toBe(null)
+  })
+})
+
+describe('extractEmails', () => {
+  it('respects the sort option', () => {
+    const value = 'b@example.com a@example.com'
+    expect(extractEmails(value, { sort: true })).toEqual(['a@example.com', 'b@example.com'])
+    expect(extractEmails(value, { sort: false })).toEqual(['b@example.com', 'a@example.com'])
   })
 })
 
