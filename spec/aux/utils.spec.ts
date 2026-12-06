@@ -1,4 +1,5 @@
-import { dedup, refang, sortByValue, unicodeToASCII } from '@/aux/utils'
+import { tlds } from '@/aux/tlds'
+import { dedup, refang, sortByValue, toTriePattern, unicodeToASCII } from '@/aux/utils'
 
 describe('refang', () => {
   it("should replace ' . '  by .", () => {
@@ -146,4 +147,20 @@ describe('unicodeToASCII', () => {
       expect(unicodeToASCII(string)).toBe(expected)
     },
   )
+})
+
+describe('toTriePattern', () => {
+  it('should share common prefixes', () => {
+    expect(toTriePattern(['com', 'co', 'cat'])).toBe('c(?:om?|at)')
+  })
+
+  it('should match exactly the same words as a plain alternation', () => {
+    const trie = new RegExp(`^(?:${toTriePattern(tlds)})$`, 'i')
+    for (const tld of tlds) {
+      expect(trie.test(tld)).toBe(true)
+    }
+    for (const word of ['', 'c', 'comm', 'xn--', 'notatld']) {
+      expect(trie.test(word)).toBe(new RegExp(`^(?:${tlds.join('|')})$`, 'i').test(word))
+    }
+  })
 })

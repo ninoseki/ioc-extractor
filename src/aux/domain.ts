@@ -5,13 +5,14 @@ import {
   labelLetters,
   nonStrictTld,
   oneOrMoreLabel,
-  strictTld,
   zeroOrMoreLabel,
   zeroOrMoreLabelWithHyphen,
 } from './regexes'
+import { tlds } from './tlds'
+import { toTriePattern } from './utils'
 
 function buildDomainRegex(strict: boolean): RegExp {
-  const tld = strict ? strictTld : nonStrictTld
+  const tld = strict ? toTriePattern(tlds) : nonStrictTld
   const regex =
     `(?<![${labelLetters}])` +
     `(?=[${labelLetters}.\\-]{1,252}\\.(${tld})\\b)` +
