@@ -9,7 +9,7 @@ Options:
   --no-refang            Disable refang option
   --no-sort              Disable sort option
   -p, --punycode         Enable punycode option
-  --exclude-private      Exclude private IPs, domains, emails and URLs
+  -e, --exclude-private  Exclude private IPs, domains, emails and URLs
   -o, --only <types...>  Show only specific IoC types
   -h, --help             display help for command
 `
@@ -45,7 +45,7 @@ function parse(args: string[]) {
         'no-refang': { type: 'boolean' },
         'no-sort': { type: 'boolean' },
         punycode: { type: 'boolean', short: 'p' },
-        'exclude-private': { type: 'boolean' },
+        'exclude-private': { type: 'boolean', short: 'e' },
         only: { type: 'string', short: 'o', multiple: true },
         help: { type: 'boolean', short: 'h' },
       },

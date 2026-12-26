@@ -31,7 +31,7 @@ Options:
   --no-refang            Disable refang option
   --no-sort              Disable sort option
   -p, --punycode         Enable punycode option
-  --exclude-private      Exclude private IPs/domains
+  -e, --exclude-private  Exclude private IPs/domains
   -o, --only <types...>  Show only specific IoC types
   -h, --help             display help for command
 ```

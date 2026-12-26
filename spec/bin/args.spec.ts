@@ -24,8 +24,8 @@ describe('parseCLIArgs', () => {
     expect(parseCLIArgs([arg]).punycode).toBe(true)
   })
 
-  it('should enable excludePrivate with --exclude-private', () => {
-    expect(parseCLIArgs(['--exclude-private']).excludePrivate).toBe(true)
+  it.each([['-e'], ['--exclude-private']])('should enable excludePrivate with %s', (arg) => {
+    expect(parseCLIArgs([arg]).excludePrivate).toBe(true)
   })
 
   it.each([['-h'], ['--help']])('should set help with %s', (arg) => {
