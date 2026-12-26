@@ -31,6 +31,7 @@ Options:
   --no-refang            Disable refang option
   --no-sort              Disable sort option
   -p, --punycode         Enable punycode option
+  --exclude-private      Exclude private IPs, domains, emails and URLs
   -o, --only <types...>  Show only specific IoC types
   -h, --help             display help for command
 ```
@@ -89,6 +90,7 @@ console.log(ioc.domains)
 
 `extractIOC` takes the following options:
 
+- [excludePrivate](#excludeprivate)
 - [punycode](#punycode)
 - [refang](#refang)
 - [sort](#sort)
@@ -115,6 +117,7 @@ const md5s = extractMD5s(refanged)
 
 Network related extract functions (e.g. `extractDomains`) can take the following options:
 
+- [excludePrivate](#excludeprivate) (IPv4, IPv6, domain, email and URL)
 - [sort](#sort)
 - [strict](#strict)
 
@@ -178,6 +181,18 @@ Whether to do [Punycode](https://en.wikipedia.org/wiki/Punycode) conversion or n
 ### `sort`
 
 Whether to sort values or not. Defaults to `true`.
+
+### `excludePrivate`
+
+Whether to exclude private (not globally reachable) values or not. Defaults to `false`.
+
+It applies to IPv4s, IPv6s, domains, emails (by their domain) and URLs (by their host). "Private" covers:
+
+- IPv4: ranges marked as not globally reachable in the [IANA IPv4 Special-Purpose Address Registry](https://www.iana.org/assignments/iana-ipv4-special-registry/) (e.g. `10.0.0.0/8`, `127.0.0.0/8`, `100.64.0.0/10`), plus documentation ranges (e.g. `192.0.2.0/24`), multicast and reserved ranges.
+- IPv6: ranges marked as not globally reachable in the [IANA IPv6 Special-Purpose Address Registry](https://www.iana.org/assignments/iana-ipv6-special-registry/) (e.g. `::1`, `fc00::/7`, `fe80::/10`), plus documentation ranges (`2001:db8::/32`, `3fff::/20`) and multicast. IPv4-mapped addresses (`::ffff:0:0/96`) are checked by their IPv4.
+- Domains: [special-use domain names](https://www.iana.org/assignments/special-use-domain-names/) and their subdomains: `localhost`, `local`, `test`, `invalid`, `example`, `internal`, `home.arpa`, `in-addr.arpa` and `ip6.arpa`.
+
+The `isPrivateIPv4`, `isPrivateIPv6`, `isPrivateDomain`, `isPrivateEmail` and `isPrivateURL` functions are also available.
 
 ## Alternatives
 

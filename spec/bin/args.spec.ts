@@ -8,6 +8,7 @@ describe('parseCLIArgs', () => {
       refang: true,
       sort: true,
       punycode: false,
+      excludePrivate: false,
       only: undefined,
     })
   })
@@ -21,6 +22,10 @@ describe('parseCLIArgs', () => {
 
   it.each([['-p'], ['--punycode']])('should enable punycode with %s', (arg) => {
     expect(parseCLIArgs([arg]).punycode).toBe(true)
+  })
+
+  it('should enable excludePrivate with --exclude-private', () => {
+    expect(parseCLIArgs(['--exclude-private']).excludePrivate).toBe(true)
   })
 
   it.each([['-h'], ['--help']])('should set help with %s', (arg) => {
