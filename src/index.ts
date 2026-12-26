@@ -36,6 +36,13 @@ import {
   extractXMR,
   extractXMRs,
 } from './aux/extractors'
+import {
+  isPrivateDomain,
+  isPrivateEmail,
+  isPrivateIPv4,
+  isPrivateIPv6,
+  isPrivateURL,
+} from './aux/private'
 import { refang, unicodeToASCII } from './aux/utils'
 import {
   isASN,
@@ -57,7 +64,15 @@ import {
   isURL,
   isXMR,
 } from './aux/validators'
-import type { IOC, IOCKey, Options, SortOptions, StrictOptions, StrictSortOptions } from './types'
+import type {
+  IOC,
+  IOCKey,
+  Options,
+  PrivateOptions,
+  SortOptions,
+  StrictOptions,
+  StrictSortOptions,
+} from './types'
 
 export {
   extractASN,
@@ -108,6 +123,11 @@ export {
   isIPv6,
   isMacAddress,
   isMD5,
+  isPrivateDomain,
+  isPrivateEmail,
+  isPrivateIPv4,
+  isPrivateIPv6,
+  isPrivateURL,
   isSHA1,
   isSHA256,
   isSHA512,
@@ -118,7 +138,7 @@ export {
   unicodeToASCII,
 }
 
-export type { IOC, IOCKey, Options, SortOptions, StrictOptions, StrictSortOptions }
+export type { IOC, IOCKey, Options, PrivateOptions, SortOptions, StrictOptions, StrictSortOptions }
 
 export class IOCExtractor {
   private s: string

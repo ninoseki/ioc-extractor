@@ -1,7 +1,14 @@
-import type { SortOptions, StrictOptions, StrictSortOptions } from '../types'
+import type { PrivateOptions, SortOptions, StrictOptions, StrictSortOptions } from '../types'
 import { domainRegex } from './domain'
 import { emailRegex } from './email'
 import { ipRegex } from './ip'
+import {
+  isPrivateDomain,
+  isPrivateEmail,
+  isPrivateIPv4,
+  isPrivateIPv6,
+  isPrivateURL,
+} from './private'
 import {
   asnRegex,
   btcRegex,
@@ -26,21 +33,48 @@ import { dedup, sortByValue } from './utils'
  * @param {string} s A string
  * @param {RegExp} regexp A regexp to use
  * @param {SortOptions} options
+ * @param {(value: string) => boolean} exclude A predicate to reject a matched value
  * @returns {string[]} An array of matched strings, returns an empty array if not matched
  */
 export function matchesWithRegExp(
   s: string,
   regexp: RegExp,
   options: SortOptions = { sort: true },
+  exclude?: (value: string) => boolean,
 ): string[] {
   const matched = s.match(regexp)
-  const values = matched === null ? [] : dedup(matched)
+  let values = matched === null ? [] : dedup(matched)
+  if (exclude) {
+    values = values.filter((value) => !exclude(value))
+  }
   return options.sort ? sortByValue(values) : values
+}
+
+function privateFilter(
+  options: PrivateOptions,
+  isPrivate: (value: string) => boolean,
+): ((value: string) => boolean) | undefined {
+  return options.excludePrivate ? isPrivate : undefined
 }
 
 const nonGlobalRegexCache = new Map<string, RegExp>()
 
-function getFirstMatchedValue(s: string, regexp: RegExp): string | null {
+function getFirstMatchedValue(
+  s: string,
+  regexp: RegExp,
+  exclude?: (value: string) => boolean,
+): string | null {
+  if (exclude) {
+    // The first match may be rejected, thus walk through all the matches
+    const globalRegexp = regexp.global ? regexp : new RegExp(regexp.source, `${regexp.flags}g`)
+    for (const matched of s.matchAll(globalRegexp)) {
+      if (!exclude(matched[0])) {
+        return matched[0]
+      }
+    }
+    return null
+  }
+
   if (regexp.global) {
     let cached = nonGlobalRegexCache.get(regexp.source)
     if (!cached) {
@@ -190,147 +224,164 @@ export function extractASN(s: string): string | null {
  * Extract domains from a string
  *
  * @param {string} s A string
- * @param {StrictSortOptions} options
+ * @param {StrictSortOptions & PrivateOptions} options
  * @returns {string[]} An array of domains
  */
 export function extractDomains(
   s: string,
-  options: StrictSortOptions = { strict: true, sort: true },
+  options: StrictSortOptions & PrivateOptions = { strict: true, sort: true },
 ): string[] {
   if (!s.includes('.')) {
     return []
   }
   const regexp = domainRegex(options)
-  return matchesWithRegExp(s, regexp, options)
+  return matchesWithRegExp(s, regexp, options, privateFilter(options, isPrivateDomain))
 }
 
 /**
  * Extract domain from a string
  *
  * @param {string} s A string
- * @param {StrictOptions} options
+ * @param {StrictOptions & PrivateOptions} options
  * @returns {string | null} Domain
  */
-export function extractDomain(s: string, options: StrictOptions = { strict: true }): string | null {
+export function extractDomain(
+  s: string,
+  options: StrictOptions & PrivateOptions = { strict: true },
+): string | null {
   if (!s.includes('.')) {
     return null
   }
   const regexp = domainRegex(options)
-  return getFirstMatchedValue(s, regexp)
+  return getFirstMatchedValue(s, regexp, privateFilter(options, isPrivateDomain))
 }
 
 /**
  * Extract emails from a string
  *
  * @param {string} s A string
- * @param {StrictSortOptions} options
+ * @param {StrictSortOptions & PrivateOptions} options
  * @returns {string[]} An array of emails
  */
 export function extractEmails(
   s: string,
-  options: StrictSortOptions = { strict: true, sort: true },
+  options: StrictSortOptions & PrivateOptions = { strict: true, sort: true },
 ): string[] {
   if (!s.includes('@') || !s.includes('.')) {
     return []
   }
   const regexp = emailRegex(options)
-  return matchesWithRegExp(s, regexp, options)
+  return matchesWithRegExp(s, regexp, options, privateFilter(options, isPrivateEmail))
 }
 
 /**
  * Extract email from a string
  *
  * @param {string} s A string
- * @param {StrictOptions} options
+ * @param {StrictOptions & PrivateOptions} options
  * @returns {string | null} Email
  */
-export function extractEmail(s: string, options: StrictOptions = { strict: true }): string | null {
+export function extractEmail(
+  s: string,
+  options: StrictOptions & PrivateOptions = { strict: true },
+): string | null {
   if (!s.includes('@') || !s.includes('.')) {
     return null
   }
   const regexp = emailRegex(options)
-  return getFirstMatchedValue(s, regexp)
+  return getFirstMatchedValue(s, regexp, privateFilter(options, isPrivateEmail))
 }
 
 /**
  * Extract IPv4s from a string
  *
  * @param {string} s A string
- * @param {SortOptions} options
+ * @param {SortOptions & PrivateOptions} options
  * @returns {string[]} An array of IPv4s
  */
-export function extractIPv4s(s: string, options: SortOptions = { sort: true }): string[] {
+export function extractIPv4s(
+  s: string,
+  options: SortOptions & PrivateOptions = { sort: true },
+): string[] {
   if (!s.includes('.')) {
     return []
   }
-  return matchesWithRegExp(s, ipRegex.v4(), options)
+  return matchesWithRegExp(s, ipRegex.v4(), options, privateFilter(options, isPrivateIPv4))
 }
 
 /**
  * Extract IPv4 from a string
  *
  * @param {string} s A string
+ * @param {PrivateOptions} options
  * @returns {string | null} IPv4
  */
-export function extractIPv4(s: string): string | null {
+export function extractIPv4(s: string, options: PrivateOptions = {}): string | null {
   if (!s.includes('.')) {
     return null
   }
-  return getFirstMatchedValue(s, ipRegex.v4())
+  return getFirstMatchedValue(s, ipRegex.v4(), privateFilter(options, isPrivateIPv4))
 }
 
 /**
  * Extract IPv6s from a string
  *
  * @param {string} s A string
- * @param {SortOptions} options
+ * @param {SortOptions & PrivateOptions} options
  * @returns {string[]} An array of IPv6s
  */
-export function extractIPv6s(s: string, options: SortOptions = { sort: true }): string[] {
+export function extractIPv6s(
+  s: string,
+  options: SortOptions & PrivateOptions = { sort: true },
+): string[] {
   if (!s.includes(':')) {
     return []
   }
-  return matchesWithRegExp(s, ipRegex.v6(), options)
+  return matchesWithRegExp(s, ipRegex.v6(), options, privateFilter(options, isPrivateIPv6))
 }
 
 /**
  * Extract IPv6 from a string
  *
  * @param {string} s A string
+ * @param {PrivateOptions} options
  * @returns {string | null} IPv6
  */
-export function extractIPv6(s: string): string | null {
+export function extractIPv6(s: string, options: PrivateOptions = {}): string | null {
   if (!s.includes(':')) {
     return null
   }
-  return getFirstMatchedValue(s, ipRegex.v6())
+  return getFirstMatchedValue(s, ipRegex.v6(), privateFilter(options, isPrivateIPv6))
 }
 
 /**
  * Extract URLs from a string
  *
  * @param {string} s A string
- * @param {StrictSortOptions} options
+ * @param {StrictSortOptions & PrivateOptions} options
  * @returns {string[]} An array of URLs
  */
 export function extractURLs(
   s: string,
-  options: StrictSortOptions = { strict: true, sort: true },
+  options: StrictSortOptions & PrivateOptions = { strict: true, sort: true },
 ): string[] {
   const regexp = urlRegex(options)
-  return matchesWithRegExp(s, regexp, options)
+  return matchesWithRegExp(s, regexp, options, privateFilter(options, isPrivateURL))
 }
 
 /**
  * Extract URL from a string
  *
  * @param {string} s A string
- * @param {StrictOptions} options
+ * @param {StrictOptions & PrivateOptions} options
  * @returns {string | null} URL
  */
-export function extractURL(s: string, options: StrictOptions = { strict: true }): string | null {
+export function extractURL(
+  s: string,
+  options: StrictOptions & PrivateOptions = { strict: true },
+): string | null {
   const regexp = urlRegex(options)
-  return getFirstMatchedValue(s, regexp)
+  return getFirstMatchedValue(s, regexp, privateFilter(options, isPrivateURL))
 }
 
 /**

@@ -8,8 +8,13 @@ export type SortOptions = Partial<{
 
 export type StrictSortOptions = StrictOptions & SortOptions
 
+export type PrivateOptions = Partial<{
+  excludePrivate: boolean
+}>
+
 export type Options = StrictOptions &
   SortOptions &
+  PrivateOptions &
   Partial<{
     refang: boolean
     punycode: boolean

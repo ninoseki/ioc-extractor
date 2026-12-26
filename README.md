@@ -31,6 +31,7 @@ Options:
   --no-refang            Disable refang option
   --no-sort              Disable sort option
   -p, --punycode         Enable punycode option
+  -e, --exclude-private  Exclude private IPs/domains
   -o, --only <types...>  Show only specific IoC types
   -h, --help             display help for command
 ```
@@ -89,6 +90,7 @@ console.log(ioc.domains)
 
 `extractIOC` takes the following options:
 
+- [excludePrivate](#excludeprivate)
 - [punycode](#punycode)
 - [refang](#refang)
 - [sort](#sort)
@@ -115,6 +117,7 @@ const md5s = extractMD5s(refanged)
 
 Network related extract functions (e.g. `extractDomains`) can take the following options:
 
+- [excludePrivate](#excludeprivate)
 - [sort](#sort)
 - [strict](#strict)
 
@@ -178,6 +181,14 @@ Whether to do [Punycode](https://en.wikipedia.org/wiki/Punycode) conversion or n
 ### `sort`
 
 Whether to sort values or not. Defaults to `true`.
+
+### `excludePrivate`
+
+Whether to exclude private or not. Defaults to `false`. "Private" covers:
+
+- IPv4: [IANA IPv4 Special-Purpose Address Registry](https://www.iana.org/assignments/iana-ipv4-special-registry/) (e.g. `10.0.0.0/8`, `127.0.0.0/8`, `100.64.0.0/10`)
+- IPv6: [IANA IPv6 Special-Purpose Address Registry](https://www.iana.org/assignments/iana-ipv6-special-registry/) (e.g. `::1`, `fc00::/7`, `fe80::/10`)
+- Domains: [special-use domain names](https://www.iana.org/assignments/special-use-domain-names/) and their subdomains (e.g. `localhost`, `local`, `test`)
 
 ## Alternatives
 
