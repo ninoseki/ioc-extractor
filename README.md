@@ -61,7 +61,8 @@ $ echo "1.1.1.1 8.8.8.8 example.com" | ioc-extractor | jq
   "sha512s": [],
   "ssdeeps": [],
   "urls": [],
-  "xmrs": []
+  "xmrs": [],
+  "xnos": []
 }
 
 $ echo "1.1.1.1 8.8.8.8" | ioc-extractor --only ipv4s | jq
@@ -142,7 +143,7 @@ This package supports the following IoCs:
 - **Networks**: domain, email, IPv4, IPv6, URL, ASN
 - **Hardwares**: MAC address
 - **Utilities**: CVE (CVE ID)
-- **Cryptocurrencies**: BTC (BTC address), ETH (ETH address), XMR (XMR address)
+- **Cryptocurrencies**: BTC (BTC address), ETH (ETH address), XMR (XMR address), XNO (Nano address)
 - **Trackers**: GA track ID (Google Analytics tracking ID), GA pub ID (Google Adsense Publisher ID)
 
 ## Refang Techniques

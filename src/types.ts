@@ -39,6 +39,7 @@ export interface IOC {
   ssdeeps: string[]
   urls: string[]
   xmrs: string[]
+  xnos: string[]
 }
 
 export const iocKeys = [
@@ -60,6 +61,7 @@ export const iocKeys = [
   'ssdeeps',
   'urls',
   'xmrs',
+  'xnos',
 ] as const
 
 export type IOCKey = (typeof iocKeys)[number]

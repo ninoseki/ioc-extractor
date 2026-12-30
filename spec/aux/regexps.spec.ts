@@ -12,6 +12,7 @@ import {
   sha512Regex,
   ssdeepRegex,
   xmrRegex,
+  xnoRegex,
 } from '@/aux/regexes'
 import { tlds } from '@/aux/tlds'
 
@@ -132,6 +133,25 @@ describe('xmrRegex', () => {
       '42CujFXn1HHiwrGW3Wuh8TASmo94dv3J8DZneS5NqBhaJVNi4qK32Zj3rgcDWsrxznP1qtjJFBKtHQCcbSCY996wMHHfvhw',
       '42UE32EZxHAWejXi3nQ3wpYGncQnbCw6LCMh8PkcFTn6XzQUUDco2pGSpR6AJHFK1jL8tYNYJnbg2DoKxVikYvC2DamnGBJ',
     ])
+  })
+})
+
+describe('xnoRegex', () => {
+  it('should match with all Nano (XNO) addresses in the input', () => {
+    const input =
+      'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3\nxrb_1111111111111111111111111111111111111111111111111111hifc8npp'
+    const matches = input.match(xnoRegex)
+    expect(matches).toEqual([
+      'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3',
+      'xrb_1111111111111111111111111111111111111111111111111111hifc8npp',
+    ])
+  })
+
+  it('should not match characters outside the Nano alphabet or a wrong length', () => {
+    // 'l' and 'v' are not in Nano's Base32 alphabet; the last one is one character short
+    const input =
+      'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohrl nano_vt6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3 nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr'
+    expect(input.match(xnoRegex)).toBeNull()
   })
 })
 

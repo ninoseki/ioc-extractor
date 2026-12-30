@@ -22,3 +22,6 @@ export const sha256Regex = /\b[A-F0-9]{64}\b/gi
 export const sha512Regex = /\b[A-F0-9]{128}\b/gi
 export const ssdeepRegex = /\b\d+:[A-Z0-9/+]{3,}:[A-Z0-9/+]{3,}/gi
 export const xmrRegex = /\b4[0-9AB][1-9A-HJ-NP-Za-km-z]{93}\b/g
+// Nano (XNO): nano_ or the legacy xrb_ prefix, then 60 characters of Nano's Base32 alphabet
+// (no 0, 2, l or v); the first one is 1 or 3 because the 4 leading padding bits are zero.
+export const xnoRegex = /\b(?:nano|xrb)_[13][13-9a-km-uw-z]{59}\b/g

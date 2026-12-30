@@ -23,6 +23,7 @@ import {
   sha512Regex,
   ssdeepRegex,
   xmrRegex,
+  xnoRegex,
 } from './regexes'
 import { urlRegex } from './url'
 import { dedup, sortByValue } from './utils'
@@ -445,6 +446,27 @@ export function extractXMRs(s: string, options: SortOptions = { sort: true }): s
  */
 export function extractXMR(s: string): string | null {
   return getFirstMatchedValue(s, xmrRegex)
+}
+
+/**
+ * Extract XNOs (Nano addresses) from a string
+ *
+ * @param {string} s A string
+ * @param {SortOptions} options
+ * @returns {string[]} An array of XNOs
+ */
+export function extractXNOs(s: string, options: SortOptions = { sort: true }): string[] {
+  return matchesWithRegExp(s, xnoRegex, options)
+}
+
+/**
+ * Extract XNO (Nano address) from a string
+ *
+ * @param {string} s A string
+ * @returns {string[]} XNO
+ */
+export function extractXNO(s: string): string | null {
+  return getFirstMatchedValue(s, xnoRegex)
 }
 
 /**

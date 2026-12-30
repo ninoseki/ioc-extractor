@@ -35,6 +35,8 @@ import {
   extractURLs,
   extractXMR,
   extractXMRs,
+  extractXNO,
+  extractXNOs,
 } from './aux/extractors'
 import {
   isPrivateDomain,
@@ -63,6 +65,7 @@ import {
   isSSDEEP,
   isURL,
   isXMR,
+  isXNO,
 } from './aux/validators'
 import type {
   IOC,
@@ -111,6 +114,8 @@ export {
   extractURLs,
   extractXMR,
   extractXMRs,
+  extractXNO,
+  extractXNOs,
   isASN,
   isBTC,
   isCVE,
@@ -134,6 +139,7 @@ export {
   isSSDEEP,
   isURL,
   isXMR,
+  isXNO,
   refang,
   unicodeToASCII,
 }
@@ -185,6 +191,7 @@ export class IOCExtractor {
       ssdeeps: extractSSDEEPs(normalized, options),
       urls: extractURLs(normalized, options),
       xmrs: extractXMRs(normalized, options),
+      xnos: extractXNOs(normalized, options),
     }
     return ioc
   }
@@ -229,6 +236,7 @@ export class IOCExtractor {
       ssdeeps: extractSSDEEPs,
       urls: extractURLs,
       xmrs: extractXMRs,
+      xnos: extractXNOs,
     }
 
     return Object.fromEntries(

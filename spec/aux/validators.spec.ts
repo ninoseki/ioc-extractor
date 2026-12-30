@@ -17,6 +17,7 @@ import {
   isSSDEEP,
   isURL,
   isXMR,
+  isXNO,
 } from '@/aux/validators'
 
 describe('isMD5', () => {
@@ -140,6 +141,17 @@ describe('isXMR', () => {
         '48Fki6gnEN1QaiWNcsm8dVfX2JMg8xmjiQvuKpcdUD9rQH8WU4AXj9HKAF5AdnhKPSPLzTV7CX1Ks25BWrDeLnHuEFmhRxV',
       ),
     ).toBe(true)
+  })
+})
+
+describe('isXNO', () => {
+  it.each([
+    ['nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3', true],
+    ['xrb_1111111111111111111111111111111111111111111111111111hifc8npp', true], // legacy prefix
+    ['nano_2t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3', false], // must start with 1 or 3
+    ['nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr0', false], // 0 is not in the alphabet
+  ])('checks whether a given value is XNO or not', (string, expected) => {
+    expect(isXNO(string)).toBe(expected)
   })
 })
 

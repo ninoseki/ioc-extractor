@@ -19,6 +19,7 @@ import {
   extractSSDEEP,
   extractURL,
   extractXMR,
+  extractXNO,
   matchesWithRegExp,
 } from '@/aux/extractors'
 
@@ -196,6 +197,14 @@ describe('extractXMR', () => {
   it('extract a value', () => {
     expect(extractXMR(value)).toBe(value)
     expect(extractXMR('')).toBe(null)
+  })
+})
+
+describe('extractXNO', () => {
+  const value = 'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3'
+  it('extract a value', () => {
+    expect(extractXNO(`pay to ${value} please`)).toBe(value)
+    expect(extractXNO('')).toBe(null)
   })
 })
 
