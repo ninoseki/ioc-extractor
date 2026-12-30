@@ -105,7 +105,10 @@ function hasHttp(s: string): boolean {
  * @returns {string} A cleaned (aka refanged) string
  */
 export function refang(s: string): string {
-  if (hasDot(s)) {
+  // The regexps are case-insensitive, so letters have to be checked in lower case (e.g. hXXp, [DOT])
+  const lower = s.toLowerCase()
+
+  if (hasDot(lower)) {
     s = s.replace(DOT_RE, '.')
   }
 
@@ -121,11 +124,11 @@ export function refang(s: string): string {
     s = s.replace(COLON_SLASH_RE, '://')
   }
 
-  if (hasAt(s)) {
+  if (hasAt(lower)) {
     s = s.replace(AT_RE, '@')
   }
 
-  if (hasHttp(s)) {
+  if (hasHttp(lower)) {
     s = s.replace(HTTP_RE, 'http$1://')
   }
 

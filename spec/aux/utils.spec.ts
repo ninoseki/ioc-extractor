@@ -47,6 +47,11 @@ describe('refang', () => {
     expect(refang(input)).toBe('example.com')
   })
 
+  it('should replace [AT] and [DOT] by @ and .', () => {
+    const input = 'test[AT]example[DOT]com'
+    expect(refang(input)).toBe('test@example.com')
+  })
+
   it('should can handle IDN', () => {
     const input = 'はじめよう.みんな'
     expect(refang(input)).toBe('はじめよう.みんな')
@@ -56,6 +61,8 @@ describe('refang', () => {
     ['hxxps://google.com', 'https://google.com'],
     ['hxxp://neverssl.com', 'http://neverssl.com'],
     ['hxxps://google[.)com', 'https://google.com'],
+    ['hXXps://google.com', 'https://google.com'],
+    ['HXXP://neverssl.com', 'http://neverssl.com'],
     ['hxxpfoo', 'hxxpfoo'],
   ])('should replace hxxp:// by http://', (string, expected) => {
     expect(refang(string)).toBe(expected)
