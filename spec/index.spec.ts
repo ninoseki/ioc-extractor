@@ -96,6 +96,10 @@ describe('extractIOC', () => {
         '46bxDoy3pszR42Ds5FeygfWdbMfH7qB5hZHqEPnX6EgVhksrbzJtQYQeETZtniMfWk4Bt7TXmgybpZYRu2fTdppoAf9x7Yd',
         '49urk473npMgWFFBBk2xLMjEqTgg1PHMzg1MjDWBST5AMEEyh58TjCvLEf58uu5kruPWu5pA1RBPKX3quEQpHKoGQ1zbTGe',
       ])
+      expect(ioc.xnos).toEqual([
+        'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3',
+        'xrb_1111111111111111111111111111111111111111111111111111hifc8npp',
+      ])
       expect(ioc.eths).toEqual(['0x32Be343B94f860124dC4fEe278FDCBD38C102D88'])
     })
   })

@@ -16,6 +16,7 @@ import {
   sha512Regex,
   ssdeepRegex,
   xmrRegex,
+  xnoRegex,
 } from './regexes'
 import { urlRegex } from './url'
 
@@ -178,6 +179,16 @@ export function isBTC(s: string): boolean {
  */
 export function isXMR(s: string): boolean {
   return check(s, xmrRegex)
+}
+
+/**
+ * Check whether a string is an XNO (Nano address) or not
+ *
+ * @param {string} s A string
+ * @returns {boolean} true if a string is an XNO
+ */
+export function isXNO(s: string): boolean {
+  return check(s, xnoRegex)
 }
 
 /**
