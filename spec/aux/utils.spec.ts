@@ -52,6 +52,16 @@ describe('refang', () => {
     expect(refang(input)).toBe('test@example.com')
   })
 
+  it('should keep the case of the rest of the string', () => {
+    const input = 'hXXps://Example[DOT]COM/?Q=AbC'
+    expect(refang(input)).toBe('https://Example.COM/?Q=AbC')
+  })
+
+  it('should replace a dot surrounded by whitespace', () => {
+    const input = 'example\t.\tcom'
+    expect(refang(input)).toBe('example.com')
+  })
+
   it('should can handle IDN', () => {
     const input = 'はじめよう.みんな'
     expect(refang(input)).toBe('はじめよう.みんな')

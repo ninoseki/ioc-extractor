@@ -75,7 +75,7 @@ const AT_RE = /[[({](?:at|@)[\])}]/gi
 const HTTP_RE = /h(?:xx|\*\*)p(s?):\/\//gi
 
 function hasDot(s: string): boolean {
-  return ['\\.', ' . ', '[.', '(.', '{.', '[dot', '(dot', '{dot'].some((x) => s.includes(x))
+  return /\\\.|\s\.\s|[[({](?:\.|dot)/i.test(s)
 }
 
 function hasColon(s: string): boolean {
@@ -91,11 +91,11 @@ function hasColonDoubleSlash(s: string): boolean {
 }
 
 function hasAt(s: string): boolean {
-  return ['[@', '(@', '{@', '[at', '(at', '{at'].some((x) => s.includes(x))
+  return /[[({](?:@|at)/i.test(s)
 }
 
 function hasHttp(s: string): boolean {
-  return ['hxxp', 'h**p'].some((x) => s.includes(x))
+  return /h(?:xx|\*\*)p/i.test(s)
 }
 
 /**
@@ -105,10 +105,7 @@ function hasHttp(s: string): boolean {
  * @returns {string} A cleaned (aka refanged) string
  */
 export function refang(s: string): string {
-  // The regexps are case-insensitive, so letters have to be checked in lower case (e.g. hXXp, [DOT])
-  const lower = s.toLowerCase()
-
-  if (hasDot(lower)) {
+  if (hasDot(s)) {
     s = s.replace(DOT_RE, '.')
   }
 
@@ -124,11 +121,11 @@ export function refang(s: string): string {
     s = s.replace(COLON_SLASH_RE, '://')
   }
 
-  if (hasAt(lower)) {
+  if (hasAt(s)) {
     s = s.replace(AT_RE, '@')
   }
 
-  if (hasHttp(lower)) {
+  if (hasHttp(s)) {
     s = s.replace(HTTP_RE, 'http$1://')
   }
 
